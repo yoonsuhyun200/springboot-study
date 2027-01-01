@@ -58,6 +58,9 @@ Learning Spring Boot 3 and Java Backend Development
 | 07 | 게시글 수정하기: Update | 학습 내용 정리 |
 | 08 | 게시글 삭제하기: Delete | 학습 내용 정리 |
 
+| 12 | 서비스 계층과 트랜잭션 | 학습 내용 정리 |
+| 13 | 테스트 코드 작성하기 | 학습 내용 정리 |
+| 14 | 댓글 엔티티와 리파지터리 만들기 | 학습 내용 정리 |
 
 ### Chapter 03. 게시판 만들고 새 글 작성하기: Create
 
@@ -193,3 +196,66 @@ DB → Repository → Controller → Model → View → Client
 
 6~8장에서는 페이지 간 이동 방식과 데이터 수정 및 삭제 과정을 학습하고, 앞서 학습한 Create와 Read를 결합하여 게시판의 전체 CRUD 구조를 정리하였다.
 
+### Chapter 12. 서비스 계층과 트랜잭션
+
+- 서비스 계층을 활용한 비즈니스 로직 분리
+- `@Service`를 활용한 서비스 객체 등록
+- 게시글 CRUD 기능 리팩터링
+- 트랜잭션(Transaction)의 개념과 필요성
+- `@Transactional`을 활용한 데이터 일관성 유지
+- Commit과 Rollback의 동작 원리
+
+**데이터 처리 흐름**
+
+Client ↔ Controller ↔ Service ↔ Repository ↔ DB
+
+| 구분 | 역할 |
+|---|---|
+| Controller | HTTP 요청 및 응답 처리 |
+| Service | 비즈니스 로직 처리 |
+| Repository | 데이터베이스 접근 |
+| Commit | 변경 사항 확정 |
+| Rollback | 변경 사항 취소 |
+
+### Chapter 13. 테스트 코드 작성하기
+
+- JUnit을 활용한 테스트 코드 작성
+- `@SpringBootTest`를 활용한 테스트 환경 구성
+- Given-When-Then 기반 테스트 코드 설계
+- `index()`, `show()`, `create()` 메서드 검증
+- 성공 및 실패 테스트 케이스 작성
+- `@Transactional`을 활용한 테스트 간 독립성 유지
+
+| 메서드 및 어노테이션 | 역할 |
+|---|---|
+| `@Test` | 테스트 메서드 지정 |
+| `@SpringBootTest` | Spring Boot 테스트 환경 구성 |
+| `assertEquals()` | 예상값과 실제값 비교 |
+| `assertNull()` | null 여부 확인 |
+| `assertNotNull()` | null이 아닌지 확인 |
+
+### Chapter 14. 댓글 엔티티와 리파지터리 만들기
+
+- 게시글과 댓글의 일대다(1:N) 관계 이해
+- 기본 키(PK)와 외래 키(FK)의 개념
+- `@ManyToOne`, `@JoinColumn`을 활용한 연관관계 매핑
+- `JpaRepository`를 활용한 댓글 리파지터리 설계
+- `@Query`와 `orm.xml`을 활용한 네이티브 쿼리 작성
+- 게시글 ID 및 닉네임 기반 댓글 조회
+- `@DataJpaTest`를 활용한 리파지터리 테스트
+
+**게시글과 댓글의 데이터베이스 구조**
+
+| Article | Comment |
+|---|---|
+| id (PK) | id (PK) |
+| title | article_id (FK) |
+| content | nickname |
+| | body |
+
+**주요 조회 메서드**
+
+| 메서드 | 역할 |
+|---|---|
+| `findByArticleId()` | 특정 게시글의 댓글 조회 |
+| `findByNickname()` | 특정 닉네임으로 작성된 댓글 조회 |
